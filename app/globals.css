@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
+    --background: #ffffff;
+    --foreground: #000000;
+    max-width: 700px;
+    margin-inline: auto;
+
 }

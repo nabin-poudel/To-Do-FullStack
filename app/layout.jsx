@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Nav from "@/components/Nav";
 
 export const metadata = {
     title: "ToDo Full Stack",
@@ -11,7 +12,8 @@ export default function RootLayout({ children }) {
         <html
             lang="en"
         >
-            <body className="min-h-full flex flex-col">
+            <body className="min-h-full flex flex-col p-2">
+                <Nav />
                 {children}
             </body>
         </html>
