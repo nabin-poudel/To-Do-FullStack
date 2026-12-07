@@ -40,18 +40,3 @@ export const DELETE = async (req) => {
         deletedTask
     })
 }
-
-// Edit Task
-export const PATCH = async (req) => {
-    const { title, description } = await req.json();
-    const id = await req.nextUrl.searchParams.get('id');
-    const updatedTask = await taskModel.findByIdAndUpdate(
-        id,
-        {title, description},
-        { new: true }
-    )
-    return NextResponse.json({
-        message: "Task Updated Successfully",
-        updatedTask
-    })
-}

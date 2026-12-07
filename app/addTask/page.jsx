@@ -1,17 +1,45 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const Page = () => {
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
 
-    // Reload Prevention
-    const submitHandler = (e) => {
+    const router = useRouter();
+
+    const submitHandler = async (e) => {
         e.preventDefault();
-        setTitle("");
-        setDescription("");
+
+        if(!title || !description) {
+            alert("Title and description are required")
+            return;
+        }
+
+        try {
+            const res = await fetch('http://localhost:3000/api/tasks', {
+                method: 'POST',
+                headers: {
+                    "Content-type": "application/json"
+                },
+                body: JSON.stringify({ title, description })
+            });
+
+            if(res.ok) {
+                router.push('/');
+            } else {
+                throw new Error("Failed to create Task")
+            }
+
+            setTitle("");
+            setDescription("");
+
+        } catch (err) {
+            console.log(`Adding Topic Error: ${err}`)
+        }
+
     }
 
     return (
