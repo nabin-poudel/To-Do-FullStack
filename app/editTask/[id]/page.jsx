@@ -1,9 +1,12 @@
 "use client"
 
 import React, { useState } from 'react'
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 
 const Page = () => {
+
+    const { id } = useParams();
+    const router = useRouter();
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -17,7 +20,7 @@ const Page = () => {
         }
 
         try {
-            const res = await fetch('http://localhost:3000/api/tasks', {
+            const res = await fetch(`http://localhost:3000/api/tasks/${id}`, {
                 method: 'PUT',
                 headers: {
                     "Content-type": "application/json"

@@ -24,8 +24,11 @@ const Tasks = async () => {
     return (
         <>
             <section className='p-4 border border-slate-300 my-3 flex flex-col justify-between w-full gap-5'>
-                {tasks.map(task => {
-                    return (
+
+                {tasks.length === 0 ? (
+                    <h2 className="text-center font-semibold text-2xl">No Task Yet. Make One to Get Started</h2>
+                ) : (
+                    tasks.map(task => (
                         <div key={task._id} className='flex justify-between p-2 border-b'>
                             <div>
                                 <h2 className='text-2xl font-semibold'>{task.title}</h2>
@@ -33,14 +36,15 @@ const Tasks = async () => {
                             </div>
 
                             <div className='flex items-start gap-3 text-xl sm:text-2xl'>
-                                <DeleteBtn />
+                                <DeleteBtn id={task._id} />
                                 <Link href={`/editTask/${task._id}`}>
                                     <MdEdit />
                                 </Link>
                             </div>
                         </div>
-                    )
-                })}
+                    ))
+                )}
+
             </section>
         </>
     )
