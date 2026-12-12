@@ -10,7 +10,11 @@ const Tasks = async () => {
 
     const getTasks = async () => {
         try {
-            const res = await fetch(`/api/tasks`, {
+            const baseUrl = process.env.VERCEL_URL
+                ? `https://${process.env.VERCEL_URL}`
+                : 'http://localhost:3000';
+
+            const res = await fetch(`${baseUrl}/api/tasks`, {
                 method: "GET",
                 cache: "no-store"
             });
