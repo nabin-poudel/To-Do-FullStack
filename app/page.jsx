@@ -1,6 +1,4 @@
 import Tasks from "@/components/Tasks";
-import Topics from "@/components/Tasks";
-import Image from "next/image";
 import { Suspense } from 'react'
 
 export default function Home() {

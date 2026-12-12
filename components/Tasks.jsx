@@ -1,25 +1,33 @@
-export const dynamic = 'force-dynamic';
-
 import React from 'react'
+import { connection } from 'next/server'
 import DeleteBtn from './DeleteBtn';
 import Link from 'next/link'
 import { MdEdit } from "react-icons/md";
 
 const Tasks = async () => {
 
+    await connection();
+
     const getTasks = async () => {
         try {
-            const tasks = await fetch('http://localhost:3000/api/tasks', { cache: 'no-store' })
-            if (!tasks.ok) {
-                throw new Error("Failed To fetch topics");
+            const res = await fetch(`http://localhost:3000/api/tasks`, {
+                method: "GET",
+                cache: "no-store"
+            });
+
+            if (!res.ok) {
+                throw Error;
             }
-            return tasks.json();
+
+            return await res.json();
+
         } catch (err) {
             console.log(err);
+            return [];
         }
     }
 
-    const { tasks } = await getTasks();
+    const tasks = await getTasks();
 
     return (
         <>

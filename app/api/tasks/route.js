@@ -24,10 +24,7 @@ export const GET = async (req) => {
             message: "No Tasks Yet. Make one to continue."
         })
     }
-    return NextResponse.json({
-        message: "Tasks fetched Successfully",
-        tasks
-    })
+    return NextResponse.json(tasks);
 }
 
 // Delete Task

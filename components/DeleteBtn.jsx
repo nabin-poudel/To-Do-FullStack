@@ -13,7 +13,7 @@ const DeleteBtn = ({ id }) => {
         const comfirmed = confirm("Are Your sure?");
 
         if(comfirmed) {
-            const res = await fetch(`http://localhost:3000/api/tasks/${id}`,{
+            const res = await fetch(`/api/tasks/${id}`,{
                 method: 'DELETE'
             })
             if(res.ok) {
