@@ -15,18 +15,6 @@ export const POST = async (request) => {
     })
 }
 
-// Get All tasks
-export const GET = async (req) => {
-    await connectDb();
-    const tasks = await taskModel.find();
-    if(tasks === null) {
-        return NextResponse.json({
-            message: "No Tasks Yet. Make one to continue."
-        })
-    }
-    return NextResponse.json(tasks);
-}
-
 // Delete Task
 export const DELETE = async (req) => {
     await connectDb();
@@ -34,6 +22,5 @@ export const DELETE = async (req) => {
     const deletedTask = await taskModel.findByIdAndDelete(id);
     return NextResponse.json({
         message: "Task Deleted Successfully",
-        deletedTask
     })
 }
